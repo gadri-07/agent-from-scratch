@@ -28,3 +28,34 @@ def get_calendar():
         {"title": "Lunch with Alex", "start": "12:30", "end": "13:30"},
     ]
 
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Tool descriptions. This is what the LLM sees.
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+tools = [
+    {
+        "name": "get_weather",
+        "description": "Get today's weather forecast for a city. Returns the temperature in Celsius and the conditions at several times of day.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string",
+                    "description": "The name of the city, e.g. San Francisco",
+                },
+            },
+            "required": ["city"],
+        },
+    },
+    {
+        "name": "get_location",
+        "description": "Get the city the user is currently in. Use this when you need the user's location and they haven't told you.",
+        "input_schema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "get_calendar",
+        "description": "Get the user's calendar events for today. Returns each event's title, start time and end time. The user is busy during these events.",
+        "input_schema": {"type": "object", "properties": {}},
+    },
+]
