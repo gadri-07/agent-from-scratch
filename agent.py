@@ -1,3 +1,8 @@
+from anthropic import Anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+client = Anthropic()
 
 
 
@@ -59,3 +64,16 @@ tools = [
         "input_schema": {"type": "object", "properties": {}},
     },
 ]
+
+messages = [
+    {"role": "user", "content": "When is the best time to run today?"}
+]
+
+response = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=2000,
+    tools=tools,
+    messages=messages,
+)
+
+print(response.to_json())
