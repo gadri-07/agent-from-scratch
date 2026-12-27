@@ -65,6 +65,12 @@ tools = [
     },
 ]
 
+tool_functions = {
+    "get_location": get_location,
+    "get_weather": get_weather,
+    "get_calendar": get_calendar,
+}
+
 messages = [
     {"role": "user", "content": "When is the best time to run today?"}
 ]
@@ -76,4 +82,15 @@ response = client.messages.create(
     messages=messages,
 )
 
-print(response.to_json())
+for block in response.content:
+    if block.type == "tool_use":
+        tool_name = block.name
+        tool_input = block.input
+
+        # find the function that matches the name the LLM sent
+        tool_function = tool_functions[tool_name]
+
+        # ** turns {"city": "San Francisco"} into city="San Francisco"
+        result = tool_function(**tool_input)
+
+        print(tool_name, "->", result)
