@@ -1,3 +1,5 @@
+import json
+
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
@@ -82,6 +84,11 @@ response = client.messages.create(
     messages=messages,
 )
 
+# Save the LLM's reply to the conversation
+messages.append({"role": "assistant", "content": response.content})
+
+tool_results = [] 
+
 for block in response.content:
     if block.type == "tool_use":
         tool_name = block.name
@@ -94,3 +101,23 @@ for block in response.content:
         result = tool_function(**tool_input)
 
         print(tool_name, "->", result)
+
+        # Save the result, labeled with the id of its request
+        tool_results.append({
+            "type": "tool_result",
+            "tool_use_id": block.id,
+            "content": json.dumps(result),
+        })
+
+# Send the results back
+messages.append({"role": "user", "content": tool_results})
+
+# Second call, now with the results in the conversation
+response = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=2000,
+    tools=tools,
+    messages=messages,
+)
+
+print(response.to_json())
