@@ -77,47 +77,47 @@ messages = [
     {"role": "user", "content": "When is the best time to run today?"}
 ]
 
-response = client.messages.create(
-    model="claude-opus-5-6",
-    max_tokens=2000,
-    tools=tools,
-    messages=messages,
-)
+while True:
+    response = client.messages.create(
+        model="claude-opus-5-6",
+        max_tokens=2000,
+        tools=tools,
+        messages=messages,
+    )
 
-# Save the LLM's reply to the conversation
-messages.append({"role": "assistant", "content": response.content})
+    # Save the LLM's reply to the conversation
+    messages.append({"role": "assistant", "content": response.content})
 
-tool_results = [] 
+    # No tool requests means the LLM is done
+    if response.stop_reason != "tool_use":
+        break
 
+    tool_results = []
+
+    for block in response.content:
+        if block.type == "tool_use":
+            tool_name = block.name
+            tool_input = block.input
+
+            # find the function that matches the name the LLM sent
+            tool_function = tool_functions[tool_name]
+
+            # ** turns {"city": "San Francisco"} into city="San Francisco"
+            result = tool_function(**tool_input)
+
+            print(tool_name, "->", result)
+
+            # Save the result, labeled with the id of its request
+            tool_results.append({
+                "type": "tool_result",
+                "tool_use_id": block.id,
+                "content": json.dumps(result),
+            })
+
+    # Send the results back
+    messages.append({"role": "user", "content": tool_results})
+
+# Print the final answer
 for block in response.content:
-    if block.type == "tool_use":
-        tool_name = block.name
-        tool_input = block.input
-
-        # find the function that matches the name the LLM sent
-        tool_function = tool_functions[tool_name]
-
-        # ** turns {"city": "San Francisco"} into city="San Francisco"
-        result = tool_function(**tool_input)
-
-        print(tool_name, "->", result)
-
-        # Save the result, labeled with the id of its request
-        tool_results.append({
-            "type": "tool_result",
-            "tool_use_id": block.id,
-            "content": json.dumps(result),
-        })
-
-# Send the results back
-messages.append({"role": "user", "content": tool_results})
-
-# Second call, now with the results in the conversation
-response = client.messages.create(
-    model="claude-opus-5-6",
-    max_tokens=2000,
-    tools=tools,
-    messages=messages,
-)
-
-print(response.to_json())
+    if block.type == "text":
+        print(block.text)
