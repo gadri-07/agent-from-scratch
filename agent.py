@@ -77,7 +77,10 @@ messages = [
     {"role": "user", "content": "When is the best time to run today?"}
 ]
 
-while True:
+# An upper bound in case the agent gets stuck in a loop
+MAX_TURNS = 50
+
+for turn in range(MAX_TURNS):
     response = client.messages.create(
         model="claude-opus-5-6",
         max_tokens=2000,
@@ -116,6 +119,8 @@ while True:
 
     # Send the results back
     messages.append({"role": "user", "content": tool_results})
+else:
+    print(f"Stopped: the agent may be stuck in a loop. No answer reached after {MAX_TURNS} turns.")
 
 # Print the final answer
 for block in response.content:
