@@ -6,10 +6,6 @@ from dotenv import load_dotenv
 load_dotenv()
 client = Anthropic()
 
-
-
-
-
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Tools the agent can call. Responses are mocked for now.
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
