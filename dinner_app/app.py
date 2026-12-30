@@ -174,8 +174,17 @@ def plan_every_week():
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 @app.get("/")
+def landing():
+    return render_template("landing.html")
+
+@app.get("/start")
 def home():
-    return render_template("home.html")
+    # Only the groups this browser has joined, newest first
+    groups = get_db().execute(
+        "SELECT g.id, g.name FROM friend_groups g JOIN friends f ON f.group_id = g.id WHERE f.user_id = ? ORDER BY f.rowid DESC",
+        (session.get("user_id"),),
+    ).fetchall()
+    return render_template("home.html", groups=groups)
 
 @app.post("/groups")
 def create_group():

@@ -3,6 +3,7 @@
 {% block title %}{{ group.name }} · Friend Concierge{% endblock %}
 
 {% block toolbar %}
+  <a class="brand" href="{{ url_for('home') }}" aria-label="All your groups" title="All your groups"><img src="{{ url_for('static', filename='ami-face.png') }}" alt=""></a>
   <h1 class="title">{{ group.name }}</h1>
   {% if me %}
     <div class="tools">
@@ -15,8 +16,13 @@
 {% block content %}
   {% if not me %}
     <div class="welcome">
-      <h2>Join {{ group.name }}</h2>
-      <p>{% if friends %}{{ friends | map(attribute="name") | join(", ") }} joined already.{% else %}Join first, then invite your friends.{% endif %}</p>
+      <div class="hello standing">
+        <div>
+          <h2>Join {{ group.name }}</h2>
+          <p>{% if friends %}{{ friends | map(attribute="name") | join(", ") }} joined already.{% else %}Join first, then invite your friends.{% endif %}</p>
+        </div>
+        <img src="{{ url_for('static', filename='ami.png') }}" width="480" height="522" alt="">
+      </div>
       <form class="composer" method="post" action="{{ url_for('join_group', group_id=group.id) }}">
         <input name="name" maxlength="40" required placeholder="Your name" aria-label="Your name" autocomplete="given-name">
         <button class="send" aria-label="Join group">{{ icon("send") }}</button>
@@ -32,8 +38,13 @@
   {% else %}
     {% if not me.connected %}
       <div class="welcome">
-        <h2>Connect your calendar</h2>
-        <p>{{ me.name }}, this lets the app see when you're busy, use the places in your events to find a restaurant between everyone, and add a dinner once you all agree. Your friends won't see your events, only the general area. They will see your email address, because you'll all be on the same calendar invite.</p>
+        <div class="hello">
+          <div>
+            <h2>Connect your calendar</h2>
+            <p>{{ me.name }}, this lets the app see when you're busy, use the places in your events to find a restaurant between everyone, and add a dinner once you all agree. Your friends won't see your events, only the general area. They will see your email address, because you'll all be on the same calendar invite.</p>
+          </div>
+          <img src="{{ url_for('static', filename='ami.png') }}" width="480" height="522" alt="">
+        </div>
         <form method="post" action="{{ url_for('connect_calendar', group_id=group.id) }}">
           <button class="primary">Connect Google Calendar</button>
         </form>

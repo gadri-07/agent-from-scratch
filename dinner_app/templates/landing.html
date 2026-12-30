@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Less planning, more dinners with friends.">
+  <title>Friend Concierge</title>
+  <link rel="icon" href="{{ url_for('static', filename='ami-face.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+  <main>
+    <div class="pitch">
+      <h1>Friend Concierge</h1>
+      <p class="promise">Less planning, more dinners with friends.</p>
+      <p>Ami checks when everyone's free, finds a restaurant between you, and sends the invite once you're all in.</p>
+      <a class="start" href="{{ url_for('home') }}">Let's get started</a>
+    </div>
+    <img src="{{ url_for('static', filename='ami.png') }}" width="480" height="522" alt="Ami, a smiling blue circle with arms and legs, waving hello">
+  </main>
+</body>
+</html>

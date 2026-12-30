@@ -1,16 +1,18 @@
-:root {
-  color-scheme: light dark;
-  --page: light-dark(#ffffff, #1f1f1e);
-  --bar: light-dark(#ececec, #2a2a29);
-  --soft: light-dark(#f1f1f0, #30302e);
-  --text: light-dark(#1b1b1a, #ececea);
-  --quiet: light-dark(#6b6a68, #a9a8a4);
-  --line: light-dark(#e3e3e1, #41413e);
-  --accent: light-dark(#2563c9, #7eb0ff);
-  --on-accent: light-dark(#ffffff, #0f1f38);
-  --done: light-dark(#217a21, #7fcb7f);
-  --notice: light-dark(#fdf0d8, #43341a);
-  --shadow: 0 4px 20px rgb(0 0 0 / .08);
+:root {  /* the same look as the landing page. Always light, to match Ami's picture */
+  color-scheme: light;
+  --page: #f4f0f1;
+  --surface: #ffffff;
+  --soft: #ebe5e7;
+  --text: #111111;
+  --quiet: #625c5f;
+  --line: #ddd5d8;
+  --blue: #6387b9;
+  --blue-soft: #dce6f3;
+  --accent: #3a629a;
+  --on-accent: #ffffff;
+  --done: #217a21;
+  --notice: #fdf0d8;
+  --shadow: 0 4px 20px rgb(0 0 0 / .07);
   --gutter: max(1.25rem, calc((100% - 44rem) / 2));  /* keeps the chat in a centered column */
 }
 * { box-sizing: border-box; }
@@ -19,25 +21,27 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; m
 main { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
 h1, h2, p { margin: 0; }
 h2 { font-size: 1rem; }
-input { width: 100%; min-width: 0; padding: .55rem .75rem; font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 8px; }
+input { width: 100%; min-width: 0; padding: .55rem .75rem; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 input::placeholder { color: var(--quiet); opacity: 1; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .icon { display: block; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .row { display: flex; gap: .5rem; }
-.primary { padding: .5rem .9rem; font-weight: 600; white-space: nowrap; color: var(--on-accent); background: var(--accent); border-radius: 8px; }
-.primary:hover { filter: brightness(1.08); }
+.primary { padding: .6rem 1.2rem; font-weight: 600; white-space: nowrap; color: var(--surface); background: var(--text); border-radius: 999px; }
+.primary:hover { color: var(--text); background: color-mix(in srgb, var(--blue) 75%, white); }
 .notice { margin: .75rem var(--gutter); padding: .6rem .9rem; background: var(--notice); border-radius: 10px; }
 
 /* Toolbar */
-.toolbar { display: flex; align-items: center; gap: 1rem; min-height: 3.25rem; padding: .4rem 1rem; background: var(--bar); border-bottom: 1px solid var(--line); }
-.title { flex: 1; min-width: 0; overflow: hidden; font-size: 1rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.toolbar { display: flex; align-items: center; gap: .7rem; min-height: 3.75rem; padding: .4rem 1.1rem; border-bottom: 1px solid var(--line); }
+.brand { display: flex; flex: none; align-items: center; gap: .7rem; font-weight: 700; letter-spacing: -.01em; color: inherit; text-decoration: none; border-radius: 999px; }
+.brand img { display: block; width: 2.1rem; height: 2.1rem; border-radius: 50%; }
+.title { flex: 1; min-width: 0; overflow: hidden; font-size: 1rem; font-weight: 700; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
 .tools { display: flex; gap: .25rem; }
 .tool { flex: none; padding: .5rem; border-radius: 8px; }
 .tool:hover, .facts button:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
 
 /* Panels that open from the toolbar */
-.panel { inset: 3.6rem .75rem auto auto; width: min(22rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 5rem); margin: 0; padding: 1rem; overflow-y: auto; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.panel { inset: 3.6rem .75rem auto auto; width: min(22rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 5rem); margin: 0; padding: 1rem; overflow-y: auto; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .panel h2 { margin-bottom: .4rem; }
 .panel label { display: block; margin-bottom: .5rem; font-size: .9rem; color: var(--quiet); }
 .panel ul { margin: 0; padding: 0; list-style: none; }
@@ -47,16 +51,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .done { color: var(--done); }
 
 /* Pages with one thing to do */
-.welcome { display: grid; gap: 1rem; width: min(40rem, 100%); margin: auto; padding: 2rem 1.25rem; }
-.welcome h1, .welcome h2 { font-size: 1.6rem; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.welcome { display: grid; gap: 1rem; width: min(46rem, 100%); margin: auto; padding: 2rem 1.25rem; }
+.hello { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: end; }
+.hello > div { display: grid; gap: .9rem; padding-bottom: .6rem; }
+.hello img { display: block; width: clamp(6.5rem, 26vw, 11.5rem); height: auto; }
+.hello.standing img { margin-bottom: calc(-1rem - clamp(6.5rem, 26vw, 11.5rem) * .031); }  /* Ami's feet touch the box below */
+.welcome h1, .welcome h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 750; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: anywhere; }
 .welcome p { color: var(--quiet); }
 .welcome form p { margin: 1rem 0 .6rem; }
+.groups { display: grid; gap: .5rem; margin-top: 1rem; }
+.welcome .groups h2 { font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+.groups a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1.1rem; font-weight: 500; color: inherit; text-decoration: none; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.groups a::after { content: "→" / ""; color: var(--accent); }
+.groups a:hover { background: var(--blue-soft); border-color: var(--blue); }
 
 /* The message box */
-.composer { display: flex; align-items: center; gap: .25rem; padding: .5rem; background: var(--page); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
-.composer:focus-within { border-color: var(--quiet); }
-.composer input { flex: 1; padding: .4rem .5rem; background: none; border: 0; outline: 0; }
-.send { flex: none; padding: .45rem; color: var(--page); background: var(--text); border-radius: 50%; }
+.composer { position: relative; display: flex; align-items: center; gap: .25rem; padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.composer:focus-within { border-color: var(--blue); }
+.composer input { flex: 1; padding: .4rem .8rem; background: none; border: 0; outline: 0; }
+.send { flex: none; padding: .45rem; color: var(--surface); background: var(--text); border-radius: 50%; }
 .send:hover { opacity: .85; }
 
 /* Group chat */
@@ -64,11 +77,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #messages { flex: 1; min-height: 0; margin: 0; padding: 1.5rem var(--gutter); overflow-y: auto; list-style: none; }
 #messages > li + li { margin-top: 1.4rem; }
 .sender { display: block; margin-bottom: .2rem; font-size: .85rem; color: var(--quiet); }
+.agent .sender { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; font-weight: 600; color: var(--text); }
+.agent .sender::before { width: 1.7rem; height: 1.7rem; content: ""; background: url(ami-face.png) center / cover; border-radius: 50%; }
 .bubble { white-space: pre-wrap; overflow-wrap: anywhere; }
-.friend .bubble, .me .bubble { width: fit-content; max-width: 85%; padding: .55rem .9rem; background: var(--soft); border-radius: 16px; }
+.friend .bubble, .me .bubble { width: fit-content; max-width: 85%; padding: .55rem .95rem; background: var(--surface); border-radius: 18px; }
 .me .sender { display: none; }
-.me .bubble { margin-left: auto; }
-.card, .suggestion { display: grid; gap: .6rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; }
+.me .bubble { margin-left: auto; background: var(--blue-soft); }
+.card, .suggestion { display: grid; gap: .6rem; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 .suggestion { width: fit-content; min-width: min(20rem, 100%); max-width: 100%; margin-top: .8rem; overflow-wrap: anywhere; }
 .suggestion.closed { color: var(--quiet); }
 .suggestion.agreed { border-color: var(--done); }
@@ -76,14 +91,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .place a { color: var(--accent); }
 .details, .votes { font-size: .9rem; color: var(--quiet); }
 .details:empty { display: none; }
-.vote { padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; }
-.vote:hover { background: var(--soft); }
-.vote[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.vote { padding: .35rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; }
+.vote:hover { background: var(--blue-soft); }
+.vote[aria-pressed="true"] { background: var(--blue-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* What the agent did, and the tools it ran */
-.steps { display: grid; gap: .55rem; width: fit-content; max-width: 100%; margin: .3rem 0 .8rem; padding: .8rem 1.1rem .8rem .9rem; list-style: none; border: 1px solid var(--line); border-radius: 12px; }
+.steps { display: grid; gap: .55rem; width: fit-content; max-width: 100%; margin: .3rem 0 .8rem; padding: .8rem 1.1rem .8rem .9rem; list-style: none; border: 1px solid var(--line); border-radius: 16px; }
+.steps {  /* about two steps tall. The shadow at an edge means there's more that way */
+  max-height: 10.5rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  background:
+    linear-gradient(var(--surface) 40%, transparent) top / 100% 2.2rem no-repeat local,
+    linear-gradient(transparent, var(--surface) 60%) bottom / 100% 2.2rem no-repeat local,
+    linear-gradient(rgb(0 0 0 / .13), transparent) top / 100% .7rem no-repeat scroll,
+    linear-gradient(transparent, rgb(0 0 0 / .13)) bottom / 100% .7rem no-repeat scroll,
+    var(--surface);
+}
 .step { display: flex; gap: .65rem; font-size: .9rem; }
-.mark { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .12rem; font-size: .75rem; font-weight: 700; line-height: 1.15rem; text-align: center; color: var(--page); border-radius: 50%; }
+.mark { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .12rem; font-size: .75rem; font-weight: 700; line-height: 1.15rem; text-align: center; color: var(--surface); border-radius: 50%; }
 .step.done .mark { background: var(--done); }
 .step.failed .mark { background: var(--quiet); }
 .step.running .mark { border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
@@ -94,11 +118,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) { .step.running .mark { animation: none; } }
 
 /* The calendar event preview */
-.event { display: flex; gap: 1rem; width: fit-content; max-width: 100%; margin-top: .8rem; padding: .9rem 1.1rem; color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 12px; }
-a.event:hover { background: var(--soft); }
+.event { display: flex; gap: 1rem; width: fit-content; max-width: 100%; margin-top: .8rem; padding: .9rem 1.1rem; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+a.event:hover { background: var(--blue-soft); }
 .date { flex: none; align-self: start; width: 3.2rem; overflow: hidden; text-align: center; border: 1px solid var(--line); border-radius: 8px; }
 .month { display: block; font-size: .8rem; font-weight: 600; color: var(--on-accent); background: var(--accent); }
-.day { display: block; font-size: 1.4rem; line-height: 1.6; background: var(--page); }
+.day { display: block; font-size: 1.4rem; line-height: 1.6; background: var(--surface); }
 .about { display: grid; gap: .1rem; min-width: 0; overflow-wrap: anywhere; }
 .open { margin-top: .3rem; font-size: .9rem; color: var(--accent); }
 

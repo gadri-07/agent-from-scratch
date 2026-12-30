@@ -83,9 +83,22 @@ function showEvent(event) {
   return card;
 }
 
-// What the agent did, with the names of the Composio tools it ran
-function showSteps(steps) {
+// What the agent did, with the names of the Composio tools it ran.
+// The box has a limited height: it follows the newest step, and scrolling up in it shows the earlier ones
+const stepViews = new Map();  // where each box is scrolled to, because the chat is redrawn on every update
+
+function showSteps(steps, key) {
   const list = make("ul", "steps");
+  list.dataset.key = key;
+  list.tabIndex = 0;
+  list.setAttribute("aria-label", "What the agent did");
+  list.addEventListener("scroll", () => {
+    const view = stepViews.get(key);
+    if (!view || !list.isConnected) return;
+    if (list.scrollTop < view.top - 1) view.following = false;  // the reader scrolled up
+    if (list.scrollHeight - list.scrollTop - list.clientHeight < 8) view.following = true;
+    view.top = list.scrollTop;
+  });
   list.append(...steps.map((step) => {
     const item = make("li", `step ${step.status}`);
     const mark = make("span", "mark", { done: "✓", failed: "✕" }[step.status]);
@@ -103,6 +116,16 @@ function showSteps(steps) {
   return list;
 }
 
+function scrollSteps() {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const list of byId("messages").querySelectorAll(".steps")) {
+    const view = stepViews.get(list.dataset.key);
+    if (view) list.scrollTop = view.top;
+    else stepViews.set(list.dataset.key, { top: 0, following: true });
+    if (!view || view.following) list.scrollTo({ top: list.scrollHeight, behavior: view && !calm ? "smooth" : "auto" });
+  }
+}
+
 // The agent at work: finished steps, the current one, and when the LLM is choosing what to do next
 function showWorking(agent, steps) {
   const item = make("li", "agent");
@@ -110,7 +133,7 @@ function showWorking(agent, steps) {
   if (!steps.some((step) => step.status === "running")) {
     working.push({ text: `${agent} is choosing what to do next`, status: "running", tools: {} });
   }
-  item.append(make("span", "sender", agent), showSteps(working));
+  item.append(make("span", "sender", agent), showSteps(working, "working"));
   return item;
 }
 
@@ -119,13 +142,15 @@ function showMessages({ agent, messages, steps, thinking }) {
   list.replaceChildren(...messages.map((message) => {
     const item = make("li", message.kind);
     item.append(make("span", "sender", message.kind === "me" ? "You" : message.sender));
-    if (message.steps.length) item.append(showSteps(message.steps));
+    if (message.steps.length) item.append(showSteps(message.steps, String(message.id)));
     item.append(make("p", "bubble", message.text));
     if (message.suggestion) item.append(showSuggestion(message));
     if (message.event) item.append(showEvent(message.event));
     return item;
   }));
   if (thinking || steps.length) list.append(showWorking(agent, steps));
+  else stepViews.delete("working");
+  scrollSteps();
   keepAtBottom();
 }
 
