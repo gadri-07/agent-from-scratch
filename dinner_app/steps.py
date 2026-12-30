@@ -24,7 +24,7 @@ def in_parallel(function, items):
         return [job.result() for job in jobs]
 
 
-# SG: 14. The live steps in the chat. The app records every Composio tool as it runs, so what you see on
+# The live steps in the chat. The app records every Composio tool as it runs, so what you see on
 # screen is what really happened, not something Claude wrote.
 @contextmanager
 def step(group_id, text):

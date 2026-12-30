@@ -122,7 +122,7 @@ Every Monday, I'll find an evening when you're all free and a good place between
 
 The more you connect, the more I have to go on when I suggest good things to do in real life. We're starting with your calendars, so let me find your first dinner."""
 
-# SG: 1. Ami starts by itself. Nobody has to organize anything: once two calendars are connected it plans the
+# Ami starts by itself. Nobody has to organize anything: once two calendars are connected it plans the
 # first dinner, and after that it plans one every Monday at 10.
 def plan_if_due(group_id):
     """Plan the first dinner once two calendars are connected, then one every Monday."""
@@ -390,7 +390,7 @@ def send_message(group_id):
         start_agent(group_id)
     return "", 204
 
-# SG: 11. Voting. The code counts the votes, not Claude. A thumbs down wakes Ami up to find something else.
+# Voting. The code counts the votes, not Claude. A thumbs down wakes Ami up to find something else.
 # Once everyone says yes, the invite goes out.
 @app.post("/group/<group_id>/vote")
 def vote(group_id):

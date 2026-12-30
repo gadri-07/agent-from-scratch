@@ -104,7 +104,7 @@ def name_area(point):
     return None
 
 
-# SG: 9. Finding a spot between everyone. The code uses the places in their calendar events to work out the
+# Finding a spot between everyone. The code uses the places in their calendar events to work out the
 # middle. Claude only gets the name of the area, never anyone's address.
 def find_area(user_ids, dinner_start):
     """Work out an area between the friends. Addresses stay in here: the LLM only gets the area's name."""

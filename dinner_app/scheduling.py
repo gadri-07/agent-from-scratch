@@ -10,7 +10,7 @@ START_TIMES = [time(17, 30), time(18), time(18, 30), time(19), time(19, 30), tim
 MAX_DAYS_AHEAD = 21
 
 
-# SG: 8. Finding when everyone's free. This is plain Python, not Claude. Comparing times has one right answer,
+# Finding when everyone's free. This is plain Python, not Claude. Comparing times has one right answer,
 # so code is more reliable, and it keeps everyone's busy times private.
 def find_shared_times(user_ids, first_day, last_day, timezone, now=None, booked=None):
     """Return the dinner start times when every friend is free.

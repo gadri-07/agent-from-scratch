@@ -10,7 +10,7 @@ from steps import record_call
 # COMPOSIO: connect to Composio, using the API key in .env
 composio = Composio()
 
-# SG: 7. Least access. The session only allows these five calendar tools. When I read events, I ask Google for
+# Least access. The session only allows these five calendar tools. When I read events, I ask Google for
 # just the fields I need, and event names aren't one of them. Claude never sees anyone's events at all.
 # The only calendar tools the app can ever run
 CALENDAR_TOOLS = [
@@ -26,8 +26,8 @@ CHANGE_TRIGGER = "GOOGLECALENDAR_GOOGLE_CALENDAR_EVENT_SYNC_TRIGGER"
 EVENT_FIELDS = "items(id,location,start,end,status,transparency,attendees(self,responseStatus))"
 
 
-# SG: 4. One Composio user per friend. Each friend's Google connection is stored under their own user ID, so
-# Sam's calendar and Sofiya's calendar never mix.
+# One Composio user per friend. Each friend's Google connection is stored under their own user ID, so
+# the friends' calendars never mix.
 @lru_cache
 def get_session(user_id):
     # Each friend is a separate Composio user, so their calendars stay separate.
@@ -40,7 +40,7 @@ def get_session(user_id):
     )
 
 
-# SG: 5. Signing in to Google. I didn't write any Google sign-in code. I ask Composio for a link, the friend
+# Signing in to Google. I didn't write any Google sign-in code. I ask Composio for a link, the friend
 # signs in there, and Composio keeps the connection and sends them back to my app.
 def get_connect_link(user_id, callback_url):
     session = get_session(user_id)
@@ -54,7 +54,7 @@ def is_connected(user_id):
     return bool(calendar.connection and calendar.connection.is_active)
 
 
-# SG: 6. Running a tool. Every calendar tool goes through this one function: I pass the tool's name and its
+# Running a tool. Every calendar tool goes through this one function: I pass the tool's name and its
 # inputs, and Composio calls Google with that friend's connection.
 def run_tool(user_id, slug, arguments):
     record_call(slug)
@@ -179,7 +179,7 @@ def watch_calendar(user_id):
     return composio.triggers.create(CHANGE_TRIGGER, user_id=user_id, trigger_config={}).trigger_id
 
 
-# SG: 13. Triggers. Composio also works the other way: it tells my app when a calendar changes. If something
+# Triggers. Composio also works the other way: it tells my app when a calendar changes. If something
 # new clashes with the dinner, Ami looks for another time without being asked.
 def listen_for_changes(on_change):
     """Call on_change(user_id) whenever a watched calendar changes."""

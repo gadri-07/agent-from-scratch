@@ -69,7 +69,7 @@ def get_events(group, user_id):
     return events
 
 
-# SG: 12. Sending the invite. It's one real Google Calendar event with everyone on it. If the dinner changes
+# Sending the invite. It's one real Google Calendar event with everyone on it. If the dinner changes
 # later, the same event is updated, so nobody gets a duplicate.
 def book_dinner(group, suggestion, group_timezone):
     """Send one calendar invite to everyone. Returns the names it worked for, and the names it didn't."""
