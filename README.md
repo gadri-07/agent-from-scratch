@@ -50,6 +50,8 @@ Open http://localhost:5050, click **Let's get started**, and create a group. Joi
 
 This is how Friend Concierge came together, one step at a time: first the agent loop, then real tools, then Composio, and finally the full app.
 
+For the full walkthrough, read [Part 1](tutorial/part-1-build-an-agent-from-scratch.md) on the agent loop and [Part 2](tutorial/part-2-connect-real-apps.md) on connecting real apps.
+
 [The agent loop](#1-the-agent-loop) · [Real tools](#2-real-tools) · [Composio](#3-composio) · [Friend Concierge](#4-friend-concierge)
 
 ### 1. The agent loop

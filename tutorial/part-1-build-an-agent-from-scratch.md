@@ -43,7 +43,7 @@ In the second case, calling the LLM again would be pointless because there would
 
 There is a standard of communication, but it can differ by provider (e.g. OpenAI, Anthropic, etc.)
 
-It usually involves sending a description of the tool that communicates the tool's name, what it does, and what inputs the llm has to be provide it.
+It usually involves sending a description of the tool that communicates the tool's name, what it does, and what inputs the LLM has to provide.
 
 Here is a template, where everything in `<arrows>` is a placeholder that is replaced with your own values:
 
