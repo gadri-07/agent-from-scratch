@@ -1,5 +1,6 @@
 .env
 
 .venv/
+.vscode/
 dinner_app/data/
 __pycache__/
