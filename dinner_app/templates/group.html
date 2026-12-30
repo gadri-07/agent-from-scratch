@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %}{{ group.name }} · Friend Concierge{% endblock %}
+
+{% block toolbar %}
+  <h1 class="title">{{ group.name }}</h1>
+  {% if me %}
+    <div class="tools">
+      <button class="tool" type="button" popovertarget="invite" aria-label="Invite friends" title="Invite friends">{{ icon("share") }}</button>
+      <button class="tool" type="button" popovertarget="people" aria-label="Who's in" title="Who's in">{{ icon("people") }}</button>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if not me %}
+    <div class="welcome">
+      <h2>Join {{ group.name }}</h2>
+      <p>{% if friends %}{{ friends | map(attribute="name") | join(", ") }} joined already.{% else %}Join first, then invite your friends.{% endif %}</p>
+      <form class="composer" method="post" action="{{ url_for('join_group', group_id=group.id) }}">
+        <input name="name" maxlength="40" required placeholder="Your name" aria-label="Your name" autocomplete="given-name">
+        <button class="send" aria-label="Join group">{{ icon("send") }}</button>
+      </form>
+      {% if friends | selectattr("connected") | list %}
+        <form method="post" action="{{ url_for('sign_in', group_id=group.id) }}">
+          <p>Joined before? Use the same Google account to pick up where you left off.</p>
+          <button class="primary">Sign back in with Google</button>
+        </form>
+      {% endif %}
+    </div>
+
+  {% else %}
+    {% if not me.connected %}
+      <div class="welcome">
+        <h2>Connect your calendar</h2>
+        <p>{{ me.name }}, this lets the app see when you're busy, use the places in your events to find a restaurant between everyone, and add a dinner once you all agree. Your friends won't see your events, only the general area. They will see your email address, because you'll all be on the same calendar invite.</p>
+        <form method="post" action="{{ url_for('connect_calendar', group_id=group.id) }}">
+          <button class="primary">Connect Google Calendar</button>
+        </form>
+      </div>
+    {% else %}
+      <section id="chat" aria-label="Group chat">
+        <ol id="messages" role="log" aria-label="Messages" tabindex="0"></ol>
+        <div class="dock">
+          <div id="start" class="card" hidden>
+            <p id="start-hint"></p>
+            <button class="primary" type="button" popovertarget="invite">Invite friends</button>
+          </div>
+          <p id="error" class="notice" role="alert" hidden></p>
+          <form id="send" class="composer">
+            <button class="tool" type="button" popovertarget="invite" aria-label="Invite friends" title="Invite friends">{{ icon("plus") }}</button>
+            <input id="text" maxlength="500" placeholder="Message the group" aria-label="Message the group" autocomplete="off">
+            <button class="send" aria-label="Send">{{ icon("send") }}</button>
+          </form>
+          <div class="facts">
+            <button type="button" popovertarget="people">{{ icon("people") }}<span id="friend-count"></span></button>
+            <button type="button" popovertarget="people">{{ icon("calendar") }}<span id="calendar-count"></span></button>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    <section id="people" class="panel" popover aria-labelledby="people-title">
+      <h2 id="people-title">Who's in</h2>
+      <ul id="friends" aria-live="polite">
+        {% for friend in friends %}
+          <li><span>{{ friend.name }}</span> <span class="status {{ 'done' if friend.connected }}">{{ "Calendar connected" if friend.connected else "Not connected yet" }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="invite" class="panel" popover aria-labelledby="invite-title">
+      <h2 id="invite-title">Invite friends</h2>
+      <label for="link">Anyone with this link can join</label>
+      <div class="row">
+        <input id="link" readonly value="{{ url_for('show_group', group_id=group.id, _external=True) }}">
+        <button id="copy" class="primary" type="button">Copy link</button>
+      </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='group.js') }}" data-url="{{ url_for('show_group', group_id=group.id) }}"></script>
+  {% endif %}
+{% endblock %}

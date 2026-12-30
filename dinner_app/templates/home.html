@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block content %}
+  <div class="welcome">
+    <h1>Dinner with friends, and nobody has to organize it</h1>
+    <p>Start a group and share the link. Every Monday, an agent checks everyone's calendars and suggests a dinner. Nobody sees what's on anyone else's calendar.</p>
+    <form class="composer" method="post" action="{{ url_for('create_group') }}">
+      <input name="name" maxlength="60" placeholder="Name your group" aria-label="Name your group" autocomplete="off">
+      <button class="send" aria-label="Create group">{{ icon("send") }}</button>
+    </form>
+  </div>
+{% endblock %}
