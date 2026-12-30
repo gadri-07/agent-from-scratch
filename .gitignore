@@ -1,7 +1,5 @@
 .env
 
 .venv/
-learning-agents-blog.md
-why-composio-blog.md
 dinner_app/data/
 __pycache__/
