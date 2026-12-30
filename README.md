@@ -1,14 +1,16 @@
-# Agent from scratch
+# Friend Concierge
 
-A hands-on tutorial on how to build an agent from scratch. First, we'll look at what an agent loop is, then how to give it real tools, and then how Composio connects it to apps like Google Calendar.
+A group chat where an AI agent plans dinners with friends. The agent, Ami, connects to everyone's calendars, finds a time they're all free, suggests a restaurant between them, and sends the invite once everyone's in.
 
-Finally, we'll see it all working together. **Friend Concierge** is an app where an agent facilitates meetups with friends by handling the initiation and logistics. The agent, Ami, connects to everyone's calendars, finds a time they're all free, suggests a restaurant between them, and sends the invite once everyone's in.
+It's built with Claude and [Composio](https://composio.dev), which connects Ami to Google Calendar, Google Maps and OpenWeather.
 
-[The agent loop](#1-the-agent-loop) · [Real tools](#2-real-tools) · [Composio](#3-composio) · [Friend Concierge](#4-friend-concierge)
+[Run the app](#run-the-app) · [Build an agent from scratch](#build-an-agent-from-scratch)
 
-## Setup
+## Run the app
 
 Built with Python 3.13.
+
+**1. Install it**
 
 ```bash
 git clone https://github.com/gadri-07/agent-from-scratch.git
@@ -18,23 +20,39 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then create a `.env` file in the project folder:
+**2. Add two keys** to a new `.env` file in the project folder, from the [Claude Console](https://platform.claude.com/settings/keys) and the [Composio dashboard](https://dashboard.composio.dev):
 
 ```
 ANTHROPIC_API_KEY=
 COMPOSIO_API_KEY=
-IPINFO_TOKEN=
-OPENWEATHER_API_KEY=
 ```
 
-| Key | Where to get it |
-|---|---|
-| `ANTHROPIC_API_KEY` | [Claude Console](https://platform.claude.com/settings/keys) |
-| `COMPOSIO_API_KEY` | [Composio dashboard](https://dashboard.composio.dev) |
-| `IPINFO_TOKEN` | [IPinfo dashboard](https://ipinfo.io/dashboard/token) |
-| `OPENWEATHER_API_KEY` | [OpenWeather API keys](https://home.openweathermap.org/api_keys) |
+**3. Connect Google Maps and OpenWeather.** This is done once for the whole app.
 
-## 1. The agent loop
+> [!NOTE]
+> Turn on **Instant** in the Composio project's settings first. It lets Ami search Google Maps without a sign-in, and costs about 10 cents for the first plan.
+
+```bash
+python dinner_app/connect_app.py
+```
+
+Answer `y` when it asks if Instant is on. Then open the link it prints for OpenWeather, which asks for a free [API key](https://home.openweathermap.org/api_keys).
+
+**4. Start the app**
+
+```bash
+python dinner_app/app.py
+```
+
+Open http://localhost:5050, click **Let's get started**, and create a group. Join with a name and connect a Google Calendar. Then open the group's link in a private window and join as a second friend with another Google account. Ami starts planning as soon as the second calendar is connected.
+
+## Build an agent from scratch
+
+This is how Friend Concierge came together, one step at a time: first the agent loop, then real tools, then Composio, and finally the full app.
+
+[The agent loop](#1-the-agent-loop) · [Real tools](#2-real-tools) · [Composio](#3-composio) · [Friend Concierge](#4-friend-concierge)
+
+### 1. The agent loop
 
 An LLM can't check a calendar or look up the weather by itself. It can only ask for a tool. An agent is a loop around that:
 
@@ -42,15 +60,15 @@ An LLM can't check a calendar or look up the weather by itself. It can only ask 
 2. If it asks for a tool, run it and send back the result.
 3. Repeat until it stops asking for tools and answers.
 
-[`agent.py`](agent.py) does this for one question: "When is the best time to run today?" The tools return made-up data for now, to keep the focus on the loop.
+[`agent.py`](tutorial/agent.py) does this for one question: "When is the best time to run today?" The tools return made-up data for now, to keep the focus on the loop.
 
 ```bash
-python agent.py
+python tutorial/agent.py
 ```
 
-## 2. Real tools
+### 2. Real tools
 
-[`agent_connecting_tools.py`](agent_connecting_tools.py) uses the same loop, but connects the tools by hand:
+[`agent_connecting_tools.py`](tutorial/agent_connecting_tools.py) uses the same loop, but connects the tools by hand:
 
 - **Location:** one request to IPinfo.
 - **Weather:** one request to OpenWeather, then some code to tidy up the result.
@@ -58,13 +76,20 @@ python agent.py
 
 The loop was the easy part. Connecting real apps is where the work is.
 
-```bash
-python agent_connecting_tools.py
+This step needs two more keys in `.env`, from the [IPinfo dashboard](https://ipinfo.io/dashboard/token) and [OpenWeather](https://home.openweathermap.org/api_keys):
+
+```
+IPINFO_TOKEN=
+OPENWEATHER_API_KEY=
 ```
 
-## 3. Composio
+```bash
+python tutorial/agent_connecting_tools.py
+```
 
-[`agent_with_composio.py`](agent_with_composio.py) asks the same question with the same loop, but Composio provides the tools:
+### 3. Composio
+
+[`agent_with_composio.py`](tutorial/agent_with_composio.py) asks the same question with the same loop, but Composio provides the tools:
 
 ```python
 session = composio.create(
@@ -79,10 +104,10 @@ This replaces all the tool functions and descriptions from the last step. The ca
 The `user_id` matters. Each user has their own connections, so one person's calendar stays separate from everyone else's. That's what makes an app for a group of friends possible.
 
 ```bash
-python agent_with_composio.py
+python tutorial/agent_with_composio.py
 ```
 
-## 4. Friend Concierge
+### 4. Friend Concierge
 
 [`dinner_app/`](dinner_app) is a Flask app that puts the agent in a group chat. Every week, Ami looks at the friends' calendars and recommends a time and place they can meet for dinner. Nobody has to ask, but anyone can message Ami to change the plan.
 
@@ -130,28 +155,6 @@ flowchart TD
 Claude Opus 5.6 runs in the same loop as `agent.py`, with three tools: `get_shared_free_times`, `find_restaurants` and `suggest_dinner`. It decides what to suggest and what to say. The code handles what has to be exact or private: comparing calendars, counting votes and sending invites. It also rejects any time or restaurant that didn't come from a tool.
 
 **What the model sees:** friends' names, the chat, the votes, the times everyone is free, and the restaurant and weather results, all sent through Anthropic's API. Calendar events, the addresses in them, email addresses and each person's busy times are never sent to it.
-
-**Run it**
-
-Google Maps and OpenWeather are shared by the whole app, so they're set up once:
-
-```bash
-python dinner_app/connect_app.py
-```
-
-It prints a link for each app that still needs connecting. Google Maps can also run through Composio Instant, which needs no sign-in: turn it on in the Composio project's settings, then answer `y` when asked. Instant charges the project's balance, about 10 cents for the first plan. Results are saved for 30 days, so repeat searches are free.
-
-Then start the app:
-
-```bash
-python dinner_app/app.py
-```
-
-1. Open http://localhost:5050 and create a group.
-2. Join with a name and connect a Google Calendar.
-3. Open the group's link in a private window, and join as a second friend with another Google account.
-
-Ami starts planning as soon as the second calendar is connected.
 
 ## Conclusion
 
