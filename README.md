@@ -1,5 +1,7 @@
 # Friend Concierge
 
+![The Friend Concierge landing page, with Ami, a smiling blue circle, waving hello](images/landing-page.png)
+
 A group chat where an AI agent plans dinners with friends. The agent, Ami, connects to everyone's calendars, finds a time they're all free, suggests a restaurant between them, and sends the invite once everyone's in.
 
 It's built with Claude and [Composio](https://composio.dev), which connects Ami to Google Calendar, Google Maps and OpenWeather.
@@ -8,14 +10,14 @@ It's built with Claude and [Composio](https://composio.dev), which connects Ami 
 
 ## Run the app
 
-Built with Python 3.13.
+Needs Python 3.13.
 
 **1. Install it**
 
 ```bash
 git clone https://github.com/gadri-07/agent-from-scratch.git
 cd agent-from-scratch
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
